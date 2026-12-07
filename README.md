@@ -200,3 +200,10 @@ tui_tutor/
     ├── test_modal.py   # Pytest unit tests for modal state transitions & keys
     └── test_sandbox.py # Pytest unit tests for command execution & sandbox isolation
 ```
+
+---
+
+## Author & License
+
+Created and maintained by **Inno** ([@innocentqqq](https://github.com/innocentqqq)).  
+Licensed under the [MIT License](LICENSE).

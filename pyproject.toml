@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Modal Vim-style TUI learning studio for Linux & Git inside an isolated sandbox with an AI tutor."
 readme = "README.md"
 license = { file = "LICENSE" }
+authors = [
+    { name = "Inno (innocentqqq)" },
+]
 requires-python = ">=3.10"
 keywords = ["tui", "textual", "vim", "linux", "git", "learning", "opencode", "ai-tutor"]
 classifiers = [
