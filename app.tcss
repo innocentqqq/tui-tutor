@@ -1,0 +1,476 @@
+/* ==========================================================================
+   TUI Tutor — Transparent Tokyo Night / Catppuccin Mocha Stylesheet
+   ========================================================================== */
+
+$bg-transparent: ansi_default;
+$bg-badge-fg: #1a1b26;
+$bg-modal: #1a1b26;
+$bg-select: #2e3c64;
+$bg-hover: #292e42;
+
+$border-inactive: #3b4261;
+$accent-blue: #7aa2f7;
+$accent-purple: #bb9af7;
+$accent-green: #9ece6a;
+$accent-amber: #e0af68;
+$accent-red: #f7768e;
+$accent-cyan: #7dcfff;
+
+$text-primary: #c0caf5;
+$text-secondary: #a9b1d6;
+$text-muted: #565f89;
+
+Screen {
+    background: $bg-transparent;
+    color: $text-primary;
+}
+
+/* --- Main 4-Pane Workspace Grid --- */
+
+#workspace {
+    width: 100%;
+    height: 1fr;
+    background: $bg-transparent;
+    padding: 0 1;
+}
+
+#left-column {
+    width: 54%;
+    height: 100%;
+    margin-right: 1;
+    background: $bg-transparent;
+}
+
+#right-column {
+    width: 46%;
+    height: 100%;
+    background: $bg-transparent;
+}
+
+/* --- Shared Pane Frame Styling --- */
+
+.pane {
+    background: $bg-transparent;
+    border: round $border-inactive;
+    border-title-color: $text-secondary;
+    border-title-background: $bg-transparent;
+    border-title-style: bold;
+    border-title-align: left;
+    border-subtitle-color: $text-muted;
+    border-subtitle-background: $bg-transparent;
+    border-subtitle-align: right;
+    padding: 0 1;
+}
+
+/* Dynamic active-focus border & title badge highlights */
+
+#pane-lessons.active-normal {
+    border: round $accent-blue;
+    border-title-color: $bg-badge-fg;
+    border-title-background: $accent-blue;
+    border-subtitle-color: $accent-blue;
+}
+
+#pane-terminal.active-shell {
+    border: round $accent-blue;
+    border-title-color: $bg-badge-fg;
+    border-title-background: $accent-green;
+    border-subtitle-color: $accent-green;
+}
+
+#pane-trainer.active-chat,
+#pane-chat.active-chat {
+    border: round $accent-purple;
+    border-title-color: $bg-badge-fg;
+    border-title-background: $accent-purple;
+    border-subtitle-color: $accent-purple;
+}
+
+/* --- Pane Proportions --- */
+
+#pane-lessons {
+    height: 56%;
+    margin-bottom: 1;
+    padding: 0;
+}
+
+#pane-terminal {
+    height: 44%;
+    padding: 0 1;
+}
+
+#pane-trainer {
+    height: 1fr;
+    margin-bottom: 1;
+    padding: 0 1;
+}
+
+#pane-chat {
+    height: 5;
+    padding: 0 1;
+}
+
+/* --- Top-Left: Tabs, Lesson Selector, Goal Card, Sandbox Tree --- */
+
+#lesson-tabs {
+    height: 100%;
+    background: $bg-transparent;
+}
+
+#lesson-tabs ContentSwitcher {
+    height: 1fr;
+    background: $bg-transparent;
+}
+
+#lesson-tabs Tabs {
+    background: $bg-transparent;
+    height: 3;
+}
+
+#lesson-tabs Tab {
+    color: $text-muted;
+    background: $bg-transparent;
+    padding: 0 2;
+}
+
+#lesson-tabs Tab.-active {
+    color: $accent-blue;
+    text-style: bold;
+    background: $bg-transparent;
+}
+
+#lesson-tabs Underline > .underline--bar {
+    color: $accent-blue;
+    background: $border-inactive;
+}
+
+TabPane {
+    padding: 0 1;
+    background: $bg-transparent;
+}
+
+#lesson-list-box {
+    height: 8;
+    background: $bg-transparent;
+    border: tall $border-inactive;
+    scrollbar-color: $border-inactive;
+    scrollbar-color-hover: $accent-blue;
+    scrollbar-background: $bg-transparent;
+    scrollbar-background-hover: $bg-transparent;
+    scrollbar-background-active: $bg-transparent;
+    padding: 0 1;
+    margin-bottom: 1;
+}
+
+.lesson-row {
+    width: 100%;
+    height: 1;
+    color: $text-secondary;
+    background: $bg-transparent;
+    padding: 0 1;
+}
+
+.lesson-row:hover {
+    background: $bg-hover;
+}
+
+.lesson-row.is-selected {
+    background: $bg-select;
+    color: #ffffff;
+    text-style: bold;
+}
+
+.lesson-row.is-loaded {
+    color: $accent-blue;
+}
+
+.lesson-row.is-completed {
+    color: $accent-green;
+}
+
+#lesson-detail-scroll {
+    height: 1fr;
+    background: $bg-transparent;
+    scrollbar-color: $border-inactive;
+    scrollbar-color-hover: $accent-blue;
+    scrollbar-background: $bg-transparent;
+    scrollbar-background-hover: $bg-transparent;
+    scrollbar-background-active: $bg-transparent;
+    padding: 0 1;
+}
+
+#lesson-checks-card {
+    height: auto;
+    background: $bg-transparent;
+    margin-bottom: 1;
+}
+
+#lesson-markdown {
+    background: $bg-transparent;
+    color: $text-primary;
+    margin: 0;
+    padding: 0;
+}
+
+#lesson-markdown MarkdownFence,
+#lesson-markdown MarkdownBlockQuote,
+#lesson-markdown MarkdownH1,
+#lesson-markdown MarkdownH2,
+#lesson-markdown MarkdownH3,
+#lesson-markdown MarkdownParagraph,
+#lesson-markdown MarkdownBulletList,
+#lesson-markdown MarkdownOrderedList {
+    background: $bg-transparent;
+}
+
+#sandbox-tree {
+    height: 1fr;
+    background: $bg-transparent;
+    color: $text-primary;
+    padding: 0 1;
+    scrollbar-color: $border-inactive;
+    scrollbar-color-hover: $accent-blue;
+    scrollbar-background: $bg-transparent;
+    scrollbar-background-hover: $bg-transparent;
+    scrollbar-background-active: $bg-transparent;
+}
+
+#sandbox-tree > .tree--guides {
+    color: $border-inactive;
+}
+
+#sandbox-tree > .tree--cursor {
+    background: $bg-select;
+    color: #ffffff;
+    text-style: bold;
+}
+
+#tree-legend {
+    height: 1;
+    background: $bg-transparent;
+    color: $text-muted;
+    padding: 0 1;
+    margin-top: 1;
+}
+
+/* --- Bottom-Left: Sandbox Terminal --- */
+
+#terminal-log {
+    height: 1fr;
+    background: $bg-transparent;
+    color: $text-primary;
+    padding: 0 1;
+    margin-bottom: 1;
+    scrollbar-color: $border-inactive;
+    scrollbar-color-hover: $accent-green;
+    scrollbar-background: $bg-transparent;
+    scrollbar-background-hover: $bg-transparent;
+    scrollbar-background-active: $bg-transparent;
+}
+
+#shell-input-row {
+    height: 3;
+    align: left middle;
+    background: $bg-transparent;
+    border: tall $border-inactive;
+    padding: 0 1;
+}
+
+#pane-terminal.active-shell #shell-input-row {
+    border: tall $accent-green;
+}
+
+#shell-prompt {
+    width: auto;
+    background: $bg-transparent;
+    color: $accent-green;
+    text-style: bold;
+    padding-right: 1;
+}
+
+#shell-input {
+    width: 1fr;
+    border: none;
+    background: $bg-transparent;
+    color: $text-primary;
+    padding: 0;
+    height: 1;
+}
+
+#shell-input:focus {
+    border: none;
+    background: $bg-transparent;
+}
+
+/* --- Right Column: AI Trainer & Ask Trainer --- */
+
+#trainer-log {
+    height: 1fr;
+    background: $bg-transparent;
+    color: $text-primary;
+    padding: 0 1;
+    scrollbar-color: $border-inactive;
+    scrollbar-color-hover: $accent-purple;
+    scrollbar-background: $bg-transparent;
+    scrollbar-background-hover: $bg-transparent;
+    scrollbar-background-active: $bg-transparent;
+}
+
+#chat-input-row {
+    height: 3;
+    align: left middle;
+    background: $bg-transparent;
+    border: tall $border-inactive;
+    padding: 0 1;
+}
+
+#pane-chat.active-chat #chat-input-row {
+    border: tall $accent-purple;
+}
+
+#chat-prompt {
+    width: auto;
+    background: $bg-transparent;
+    color: $accent-purple;
+    text-style: bold;
+    padding-right: 1;
+}
+
+#chat-input {
+    width: 1fr;
+    border: none;
+    background: $bg-transparent;
+    color: $text-primary;
+    padding: 0;
+    height: 1;
+}
+
+#chat-input:focus {
+    border: none;
+    background: $bg-transparent;
+}
+
+/* --- Vim Ex Command Bar Overlay --- */
+
+#command-bar {
+    dock: bottom;
+    height: 3;
+    display: none;
+    background: $bg-transparent;
+    border: round $accent-amber;
+    padding: 0 1;
+    margin: 0 1;
+}
+
+#command-bar.visible {
+    display: block;
+}
+
+#command-row {
+    height: 1;
+    align: left middle;
+    background: $bg-transparent;
+}
+
+#command-prefix {
+    width: auto;
+    background: $bg-transparent;
+    color: $accent-amber;
+    text-style: bold;
+    padding-right: 1;
+}
+
+#command-input {
+    width: 1fr;
+    border: none;
+    background: $bg-transparent;
+    color: $text-primary;
+    padding: 0;
+    height: 1;
+}
+
+#command-input:focus {
+    border: none;
+    background: $bg-transparent;
+}
+
+/* --- Bottom Powerline Status Bar --- */
+
+PowerlineStatusBar {
+    dock: bottom;
+    height: 1;
+    width: 100%;
+    background: $bg-transparent;
+    color: $text-primary;
+}
+
+/* --- Help Modal Screen --- */
+
+HelpScreen {
+    align: center middle;
+    background: rgba(16, 17, 26, 0.72);
+}
+
+#help-dialog {
+    width: 82;
+    max-width: 92%;
+    height: auto;
+    max-height: 85%;
+    background: $bg-modal;
+    border: round $accent-blue;
+    border-title-color: $bg-badge-fg;
+    border-title-background: $accent-blue;
+    border-title-style: bold;
+    border-subtitle-color: $accent-amber;
+    border-subtitle-background: $bg-modal;
+    padding: 1 2;
+}
+
+#help-body {
+    width: 100%;
+    height: auto;
+    background: $bg-modal;
+}
+
+#help-footer {
+    width: 100%;
+    text-align: center;
+    background: $bg-modal;
+    color: $text-muted;
+    margin-top: 1;
+}
+
+/* --- In-App User Manual Modal Screen --- */
+
+ManualScreen {
+    align: center middle;
+    background: rgba(16, 17, 26, 0.78);
+}
+
+#manual-dialog {
+    width: 96;
+    max-width: 94%;
+    height: 88%;
+    background: $bg-modal;
+    border: round $accent-purple;
+    border-title-color: $bg-badge-fg;
+    border-title-background: $accent-purple;
+    border-title-style: bold;
+    border-subtitle-color: $accent-amber;
+    border-subtitle-background: $bg-modal;
+    padding: 1 2;
+}
+
+#manual-scroll {
+    height: 1fr;
+    background: $bg-modal;
+    scrollbar-color: $border-inactive;
+    scrollbar-color-hover: $accent-purple;
+    scrollbar-background: $bg-modal;
+}
+
+#manual-markdown {
+    background: $bg-modal;
+    color: $text-primary;
+    padding: 0 1;
+}

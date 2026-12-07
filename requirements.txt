@@ -1,0 +1,5 @@
+textual>=0.85.0
+rich>=13.9.0
+pytest>=8.0.0
+# Optional fallback backend if not using OpenCode CLI:
+# google-genai>=1.0.0
